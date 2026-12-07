@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pet Care - Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Optional: Set fixed height for images */
+    .carousel-item img {
+      height: 500px;
+      object-fit: cover;
+    }
+    </style>
+  </head>
+  <body>
+    <header>
+      <!-- Banner Image -->
+      <!-- <div class="banner">
+      <img src="/web dev minor projec/Screenshot_27-9-2025_17447_.jpeg" alt="Pet Care Banner">
+      
+    </div>
+    -->
+
+      <!-- Navigation -->
+      <div class="navbar horizontal-nav" style="background:transparent;padding:0 12px;">
+        <div class="logo">🐾 Pet Pulse</div>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="pets.html">Pets</a>
+          <a href="adopt.html">Adopt</a>
+          <a href="petfood.html">Pet Food</a>
+          <a href="accessories.html">Accessories</a>
+          <a href="emergency.html">🚨 Emergency</a>
+          <a href="profile.html#activity">My Adoptions &amp; Orders</a>
+          <a href="admin.html">Admin</a>
+          <a href="cart.html" class="cart-wrapper">
+            <img src="shopping-cart.jpg" class="cart-icon" alt="Cart" />
+            <span id="cartCount" class="cart-count">0</span>
+          </a>
+          <button id="darkModeToggle" class="dark-toggle">🌙 Dark Mode</button>
+        </nav>
+      </div>
+    </header>
+  
+
+    <div id="autoCarousel" class="carousel slide" data-bs-ride="carousel">
+  
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#autoCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+    <button type="button" data-bs-target="#autoCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#autoCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <!-- Slides -->
+  <div class="carousel-inner">
+    <div class="carousel-item active" data-bs-interval="3000">
+      <img src="webdedimg3.jpg" class="d-block w-100" alt="Slide 1">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>First Slide</h5>
+        <p>“Not scared… just learning the world one breath at a time.”</p>
+      </div>
+    </div>
+    <div class="carousel-item" data-bs-interval="3000">
+      <img src="webdedimg2.jpg" class="d-block w-100" alt="Slide 2">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Second Slide</h5>
+        <p>“Cats don’t rest. They reign… lying down."</p>
+      </div>
+    </div>
+    <div class="carousel-item" data-bs-interval="3000">
+      <img src="webdedimg1.jpg" class="d-block w-100" alt="Slide 3">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Third Slide</h5>
+        <p>“Not just a parrot… a little green king with wings.”</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#autoCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#autoCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Animated Pet Section -->
+    <section class="animated-pets">
+      <div class="pet-box">
+        <img src="dog.jpg" alt="Dog" />
+        <p>"Dogs leave paw prints on your heart 🐶"</p>
+      </div>
+      <div class="pet-box">
+        <img src="cat.jpg" alt="Cat" />
+        <p>"Cats choose us, we don’t own them 🐱"</p>
+      </div>
+      <div class="pet-box">
+        <img src="bird.jpg" alt="Bird" />
+        <p>"Little wings, big dreams 🕊️"</p>
+      </div>
+      <!--new boxes from here (experiment)-->
+      <div class="pet-box">
+  <div class="media">
+    <img src="doggy.jpg" alt="Puppy Love" />
+  </div>
+  <p>Someone is waiting for a home and a hug ❤️</p>
+</div>
+
+<div class="pet-box">
+  <div class="media">
+    <img src="rescue-dog.jpg" alt="Rescue Dog" />
+  </div>
+  <p>Rescue is the best breed 🐾</p>
+</div>
+
+<div class="pet-box">
+  <div class="media">
+    <img src="rescue-cat.jpg" alt="Rescue Cat" />
+  </div>
+  <p>A small act of love changes a life forever 🐱</p>
+</div>
+
+<div class="pet-box">
+  <div class="media">
+    <img src="kindness-pet.jpg" alt="Puppy and Kitten" />
+  </div>
+  <p>They don’t ask for much, just kindness 🤍</p>
+</div>
+
+
+    </section>
+
+    <section class="cta-bar">
+      <a href="pets.html" class="cta-btn">Browse All Pets 🐾</a>
+      <a href="adopt.html" class="cta-btn alt">Submit Adoption Form ❤️</a>
+      <a href="petfood.html" class="cta-btn">Shop Healthy Pet Food 🦴</a>
+      <a href="accessories.html" class="cta-btn alt">Clothes, Belts &amp; Tools 🎒</a>
+      <a href="emergency.html" class="cta-btn" style="background:#e03131;">🚨 Emergency Rescue Helpline</a>
+      <a href="profile.html" class="cta-btn alt">My Adoptions &amp; Orders 👤</a>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title">Featured Pets Ready for Adoption</h2>
+      <div id="homeFeaturedPets" class="pet-list">
+        <p style="color:#666;">Loading featured pets...</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title">How Pet Pulse Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>1. Choose Your Companion 🐶</h3>
+          <p>Filter dogs, cats, and birds by breed or save your favorites with ❤️.</p>
+        </div>
+        <div class="step-card">
+          <h3>2. Instant Inquiry &amp; Alerts 📲</h3>
+          <p>Submit the adoption form and receive instant confirmation updates via phone &amp; email.</p>
+        </div>
+        <div class="step-card">
+          <h3>3. Healthy Meals &amp; Care 🥣</h3>
+          <p>Order nutritious dog, cat, and bird food with Cash on Delivery or UPI checkout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-title">Quick Pet Care Tips</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>Hydration &amp; Diet 💧</h3>
+          <p>Always keep fresh clean water available and feed age-appropriate balanced nutrition.</p>
+        </div>
+        <div class="step-card">
+          <h3>Regular Vet Checkups 🩺</h3>
+          <p>Keep vaccinations and deworming schedules up to date for a happy, active pet.</p>
+        </div>
+        <div class="step-card">
+          <h3>Daily Play &amp; Love 💛</h3>
+          <p>20–30 minutes of daily playtime reduces stress and builds strong trust with rescued pets.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Pet Pulse | Contact: info@petpulse.com</p>
+    </footer>
+    <script>
+      (async () => {
+        const API_BASE = `http://${window.location.hostname}:4000`;
+        const box = document.getElementById('homeFeaturedPets');
+        if (!box) return;
+        try {
+          const res = await fetch(API_BASE + '/api/products');
+          const list = await res.json();
+          const pets = (Array.isArray(list) ? list : []).filter(p => String(p.type || '').toLowerCase() === 'pet').slice(0, 4);
+          if (!pets.length) {
+            box.innerHTML = '<p>No pets available right now.</p>';
+            return;
+          }
+          box.innerHTML = '';
+          pets.forEach(p => {
+            const imgSrc = p.img ? (p.img.startsWith('http') ? p.img : API_BASE + p.img) : '';
+            const card = document.createElement('div');
+            card.className = 'pet-card';
+            const isVerified = Boolean(p.govt_verified);
+            card.innerHTML = `
+              ${imgSrc ? `<img src="${imgSrc}" alt="${p.name}">` : ''}
+              <h3>${p.name}</h3>
+              <p>${p.category || ''}</p>
+              <div><span class="govt-badge ${isVerified ? 'verified' : 'unverified'}">${isVerified ? '🏛️ Govt Verified' : '⏳ Not Govt Verified'}</span></div>
+              ${p.rescue_origin ? `<div class="pet-origin-mini"><strong>📍</strong> ${p.rescue_origin}<br><strong>🤝</strong> ${p.rescued_through || 'Pet Pulse Rescue'}</div>` : ''}
+              <a class="adopt-btn" href="adopt.html?pet=${encodeURIComponent(p.name || '')}">Adopt Me</a>
+            `;
+            box.appendChild(card);
+          });
+        } catch {
+          box.innerHTML = '<p style="color:#666;">Visit the Pets page to view all available pets.</p>';
+        }
+      })();
+    </script>
+    <script src="script2.js" defer></script>
+    <script src="auth-nav.js" defer></script>
+
+  </body>
+</html>

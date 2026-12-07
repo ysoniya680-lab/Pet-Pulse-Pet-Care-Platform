@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Collar QR ID Card — Pet Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .id-shell {
+      max-width: 560px;
+      width: 94%;
+      margin: 24px auto 44px;
+      flex: 1;
+    }
+    .id-card {
+      background: #ffffff;
+      border: 2px solid #ffd5be;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(217, 72, 15, 0.14);
+    }
+    body.dark-mode .id-card {
+      background: #1e1e1e;
+      border-color: #3d3d3d;
+      color: #f5f5f5;
+    }
+    .lost-banner {
+      background: #c92a2a;
+      color: #fff;
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      animation: pulseLost 1.6s infinite;
+    }
+    @keyframes pulseLost {
+      0%, 100% { background: #c92a2a; }
+      50% { background: #e03131; }
+    }
+    .id-hero {
+      background: linear-gradient(135deg, #ff7f50 0%, #e8590c 100%);
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .id-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.85);
+      background: #fff7f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+    .tag-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+    .id-body {
+      padding: 20px;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 480px) {
+      .action-grid { grid-template-columns: 1fr; }
+    }
+    .tap-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      text-align: center;
+      color: #fff !important;
+      border: none;
+      cursor: pointer;
+    }
+    .tap-call { background: #e8590c; }
+    .tap-wa { background: #198754; }
+    .info-panel {
+      background: #fff8f2;
+      border: 1px solid #ffd5be;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    body.dark-mode .info-panel {
+      background: #252525;
+      border-color: #3d3d3d;
+      color: #eee;
+    }
+    .allergy-panel {
+      background: #fff3cd;
+      border: 1px solid #ffda6a;
+      color: #664d03;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .found-form input, .found-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #d8cfc8;
+      margin-top: 6px;
+      font-size: 14px;
+      background: var(--bg-color, #fff);
+      color: var(--text-color, #222);
+      box-sizing: border-box;
+    }
+    body.dark-mode .found-form input, body.dark-mode .found-form textarea {
+      background: #2b2b2b;
+      border-color: #444;
+      color: #fff;
+    }
+    .gps-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ff7f50;
+      background: #fff;
+      color: #d9480f;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .submit-alert-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #ff7f50;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .lookup-box {
+      background: #fff;
+      border: 1px solid #ffd5be;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    body.dark-mode .lookup-box {
+      background: #1e1e1e;
+      border-color: #3d3d3d;
+    }
+  </style>
+</head>
+<body>
+  <button id="darkModeBtn" class="dark-mode-btn">🌙 Dark Mode</button>
+
+  <header>
+    <h1>Pet Collar QR ID Card 🪪</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pets.html">Pets</a>
+      <a href="adopt.html">Adopt</a>
+      <a href="emergency.html">🚨 Emergency</a>
+      <a href="profile.html#activity">My Adoptions &amp; Orders</a>
+      <a href="profile.html#qr">Collar QR</a>
+    </nav>
+  </header>
+
+  <main class="id-shell">
+    <div id="lookupBox" class="lookup-box" style="display:none;">
+      <h2 style="margin:0 0 8px;color:#d9480f;">Scan or Enter Pet Tag ID</h2>
+      <p style="margin:0 0 14px;color:#666;font-size:14px;">Enter the code printed on the pet's collar tag (example: <code>PP-TAG-123456</code>).</p>
+      <form id="lookupForm" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <input id="lookupInput" type="text" placeholder="PP-TAG-XXXXXX" required style="flex:1;min-width:180px;padding:10px 12px;border-radius:8px;border:1px solid #d8cfc8;" />
+        <button type="submit" style="padding:10px 18px;border-radius:8px;border:none;background:#ff7f50;color:#fff;font-weight:700;cursor:pointer;">Open Pet ID</button>
+      </form>
+    </div>
+
+    <div id="loadingBox" class="lookup-box">Loading Pet QR ID Card...</div>
+    <div id="errorBox" class="lookup-box" style="display:none;color:#c92a2a;font-weight:700;"></div>
+    <div id="petCardHost"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Pet Pulse | Emergency Helpline: 7715071734</p>
+  </footer>
+
+  <script>
+    const API_BASE = `http://${window.location.hostname}:4000`;
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    const darkBtn = document.getElementById('darkModeBtn');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      darkBtn.textContent = '☀️ Light Mode';
+    }
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      darkBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const tagCode = (params.get('tag') || '').trim();
+    const lookupBox = document.getElementById('lookupBox');
+    const loadingBox = document.getElementById('loadingBox');
+    const errorBox = document.getElementById('errorBox');
+    const cardHost = document.getElementById('petCardHost');
+
+    document.getElementById('lookupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('lookupInput').value.trim().toUpperCase();
+      if (val) window.location.href = `pet-id.html?tag=${encodeURIComponent(val)}`;
+    });
+
+    async function loadTag(code) {
+      if (!code) {
+        loadingBox.style.display = 'none';
+        lookupBox.style.display = 'block';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/pet-tags/public/${encodeURIComponent(code)}`);
+        const data = await res.json();
+        loadingBox.style.display = 'none';
+        if (!res.ok || !data.ok) {
+          errorBox.textContent = data.error || 'Pet ID Tag not found.';
+          errorBox.style.display = 'block';
+          lookupBox.style.display = 'block';
+          return;
+        }
+
+        const t = data.tag;
+        const imgSrc = t.photo ? (t.photo.startsWith('http') ? t.photo : API_BASE + t.photo) : '';
+        const callHref = `tel:+91${String(t.owner_phone || '').replace(/[^\d]/g, '').slice(-10)}`;
+        const waDigits = String(t.owner_whatsapp || ('91' + t.owner_phone)).replace(/[^\d]/g, '');
+        const waText = encodeURIComponent(`Hi ${t.owner_name}! I just scanned ${t.pet_name}'s Pet Pulse QR Collar ID (${t.tag_code}). Your pet is with me right now — please call/reply!`);
+        const waHref = `https://wa.me/${waDigits}?text=${waText}`;
+
+        cardHost.innerHTML = `
+          <div class="id-card">
+            ${t.is_lost ? `<div class="lost-banner">🚨 MISSING / LOST PET ALERT — PLEASE HELP!${t.reward_note ? '<div style="font-size:13px;font-weight:600;margin-top:4px;">' + escapeHtml(t.reward_note) + '</div>' : ''}</div>` : ''}
+            <div class="id-hero">
+              ${imgSrc
+                ? `<img class="id-photo" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(t.pet_name)}">`
+                : `<div class="id-photo">🐾</div>`}
+              <div style="flex:1;min-width:190px;">
+                <span class="tag-pill">${escapeHtml(t.tag_code)}</span>
+                <h2 style="margin:6px 0 4px;font-size:1.55rem;">${escapeHtml(t.pet_name)}</h2>
+                <div style="font-size:14px;opacity:0.95;">${escapeHtml(t.species_breed || 'Pet Companion')}${t.color_markings ? ' • ' + escapeHtml(t.color_markings) : ''}</div>
+              </div>
+            </div>
+
+            <div class="id-body">
+              <div class="action-grid">
+                <a class="tap-btn tap-call" href="${callHref}">📞 Call Owner (${escapeHtml(t.owner_phone)})</a>
+                <a class="tap-btn tap-wa" target="_blank" href="${waHref}">💬 WhatsApp Owner</a>
+              </div>
+
+              <div class="allergy-panel">
+                <div style="font-weight:800;margin-bottom:3px;">⚠️ Allergies &amp; Medical Alerts</div>
+                <div><strong>Allergies / Diet:</strong> ${escapeHtml(t.allergies || 'None reported')}</div>
+                ${t.medical_notes ? `<div style="margin-top:4px;"><strong>Medical / Vet Notes:</strong> ${escapeHtml(t.medical_notes)}</div>` : ''}
+              </div>
+
+              <div class="info-panel">
+                <div style="font-weight:800;color:#d9480f;margin-bottom:4px;">🏛️ Govt Registration &amp; Microchip ID</div>
+                <div>
+                  <span class="govt-badge ${t.govt_verified ? 'verified' : 'unverified'}">
+                    ${t.govt_verified ? '✅ Govt Verified Pet ID' : '⏳ NGO / Owner Registered Tag'}
+                  </span>
+                </div>
+                <div style="margin-top:4px;"><strong>Govt Reg / Municipal ID:</strong> ${t.govt_reg_no ? `<code>${escapeHtml(t.govt_reg_no)}</code>` : 'Not added'}</div>
+                <div><strong>Microchip ID:</strong> ${t.microchip_id ? `<code>${escapeHtml(t.microchip_id)}</code>` : 'Not added'}</div>
+              </div>
+
+              <div class="info-panel">
+                <div style="font-weight:800;color:#d9480f;margin-bottom:4px;">🏠 Owner Contact &amp; Home Area</div>
+                <div><strong>Owner:</strong> ${escapeHtml(t.owner_name)}</div>
+                <div><strong>Phone / WhatsApp:</strong> +91 ${escapeHtml(t.owner_phone)}</div>
+                ${t.owner_area ? `<div><strong>Home Area:</strong> ${escapeHtml(t.owner_area)}</div>` : ''}
+              </div>
+
+              <div class="info-panel found-form">
+                <div style="font-weight:800;color:#d9480f;margin-bottom:4px;">📍 I Found This Pet — Alert Owner</div>
+                <p style="margin:0 0 8px;font-size:12px;color:#666;">Share your phone or GPS location so the owner can reach you immediately.</p>
+                <form id="foundAlertForm">
+                  <input id="fName" type="text" placeholder="Your Name (optional)" />
+                  <input id="fPhone" type="tel" placeholder="Your 10-digit Phone Number" />
+                  <button type="button" id="fGpsBtn" class="gps-btn">📍 Attach My Current GPS Location</button>
+                  <div id="fGpsStatus" style="font-size:12px;margin-top:4px;color:#0f5132;font-weight:700;"></div>
+                  <textarea id="fNote" rows="2" placeholder="Landmark / Street where you found the pet..."></textarea>
+                  <button type="submit" id="fSubmitBtn" class="submit-alert-btn">Send Location Alert to Owner</button>
+                </form>
+                <div id="fResultMsg" style="margin-top:8px;font-size:13px;font-weight:700;"></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        let coords = { lat: null, lng: null };
+        document.getElementById('fGpsBtn').addEventListener('click', () => {
+          const st = document.getElementById('fGpsStatus');
+          if (!navigator.geolocation) {
+            st.style.color = '#c92a2a';
+            st.textContent = 'GPS not supported on this browser — please type landmark below.';
+            return;
+          }
+          st.style.color = '#666';
+          st.textContent = 'Fetching GPS location...';
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              coords.lat = Number(pos.coords.latitude.toFixed(6));
+              coords.lng = Number(pos.coords.longitude.toFixed(6));
+              st.style.color = '#0f5132';
+              st.textContent = `✅ GPS attached (${coords.lat}, ${coords.lng})`;
+            },
+            () => {
+              st.style.color = '#c92a2a';
+              st.textContent = 'Location permission denied — please type landmark below.';
+            },
+            { enableHighAccuracy: true, timeout: 8000 }
+          );
+        });
+
+        document.getElementById('foundAlertForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msgEl = document.getElementById('fResultMsg');
+          const btn = document.getElementById('fSubmitBtn');
+          btn.disabled = true;
+          btn.textContent = 'Sending Alert...';
+          try {
+            const resp = await fetch(`${API_BASE}/api/pet-tags/public/${encodeURIComponent(t.tag_code)}/found-alert`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                finder_name: document.getElementById('fName').value.trim(),
+                finder_phone: document.getElementById('fPhone').value.trim(),
+                location_note: document.getElementById('fNote').value.trim(),
+                latitude: coords.lat,
+                longitude: coords.lng
+              })
+            });
+            const r = await resp.json();
+            if (resp.ok && r.ok) {
+              msgEl.style.color = '#0f5132';
+              const mapPart = r.alert && r.alert.map_link ? ` My GPS: ${r.alert.map_link}` : '';
+              const waLoc = encodeURIComponent(`Hi ${t.owner_name}, I found ${t.pet_name} (${t.tag_code})! Location: ${document.getElementById('fNote').value.trim() || 'Shared via QR'}${mapPart}`);
+              msgEl.innerHTML = `✅ Alert sent to owner! <a target="_blank" href="https://wa.me/${waDigits}?text=${waLoc}" style="color:#198754;text-decoration:underline;">Also tap to send on WhatsApp</a>`;
+              e.target.reset();
+            } else {
+              msgEl.style.color = '#c92a2a';
+              msgEl.textContent = r.error || 'Could not send alert.';
+            }
+          } catch {
+            msgEl.style.color = '#c92a2a';
+            msgEl.textContent = 'Could not reach Pet Pulse server.';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Send Location Alert to Owner';
+          }
+        });
+      } catch {
+        loadingBox.style.display = 'none';
+        errorBox.textContent = 'Could not reach backend server on port 4000.';
+        errorBox.style.display = 'block';
+      }
+    }
+
+    loadTag(tagCode);
+  </script>
+  <script src="auth-nav.js" defer></script>
+</body>
+</html>

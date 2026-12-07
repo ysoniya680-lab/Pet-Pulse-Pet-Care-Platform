@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Pets — Pet Pulse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="darkModeBtn" class="dark-mode-btn">🌙 Dark Mode</button>
+
+<header>
+  <h1>Available Pets 🐾</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="pets.html">Pets</a>
+    <a href="adopt.html">Adopt</a>
+    <a href="petfood.html">Pet Food</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="emergency.html">🚨 Emergency</a>
+    <a href="profile.html#activity">My Adoptions &amp; Orders</a>
+    <a href="admin.html">Admin</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<section class="toolbar">
+  <input id="petSearch" class="search-input" type="search" placeholder="🔍 Search pets by name or breed..." />
+  <div class="filter-pills" id="petFilters">
+    <button class="pill-btn active" data-filter="all">All Pets</button>
+    <button class="pill-btn" data-filter="dog">🐶 Dogs</button>
+    <button class="pill-btn" data-filter="cat">🐱 Cats</button>
+    <button class="pill-btn" data-filter="bird">🕊️ Birds</button>
+    <button class="pill-btn" data-filter="small">🐰 Rabbits &amp; Small Pets</button>
+    <button class="pill-btn" data-filter="govt">🏛️ Govt Verified</button>
+    <button class="pill-btn" data-filter="unverified">⏳ Not Govt Verified</button>
+    <button class="pill-btn" data-filter="fav">❤️ Favorites</button>
+  </div>
+</section>
+
+<section class="pet-list" id="petList">
+  <p style="padding:20px;color:#666">Loading pets...</p>
+</section>
+
+<footer>
+  <p>© 2025 Pet Pulse | Contact: info@petpulse.com</p>
+</footer>
+
+<script>
+const API_BASE = `http://${window.location.hostname}:4000`;
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+// Dark mode sync
+const darkBtn = document.getElementById("darkModeBtn");
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  darkBtn.textContent = "☀️ Light Mode";
+}
+darkBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+  darkBtn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+});
+
+// Cart count sync
+const cartEl = document.getElementById("cartCount");
+if (cartEl) {
+  const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  cartEl.textContent = cart.reduce((s, i) => s + (i.qty || 1), 0);
+}
+
+function getFavs() {
+  try { return JSON.parse(localStorage.getItem("petpulse_favs") || "[]"); } catch { return []; }
+}
+function toggleFav(item) {
+  const favs = getFavs();
+  const key = String(item.id);
+  const idx = favs.findIndex(f => String(f.id) === key);
+  if (idx >= 0) favs.splice(idx, 1);
+  else favs.push({ id: key, name: item.name, type: item.type, category: item.category, img: item.img, price: item.price });
+  localStorage.setItem("petpulse_favs", JSON.stringify(favs));
+  return idx < 0;
+}
+function isFav(id) {
+  return getFavs().some(f => String(f.id) === String(id));
+}
+
+function openPetModal(pet, imgSrc) {
+  const existing = document.getElementById("petDetailModal");
+  if (existing) existing.remove();
+  const isVerified = Boolean(pet.govt_verified);
+  const backdrop = document.createElement("div");
+  backdrop.id = "petDetailModal";
+  backdrop.style = "position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px;overflow-y:auto;";
+  backdrop.innerHTML = `
+    <div style="background:#fff;color:#222;max-width:520px;width:100%;border-radius:16px;padding:20px;box-shadow:0 16px 36px rgba(0,0,0,0.28);max-height:92vh;overflow-y:auto;">
+      ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(pet.name)}" style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:14px;">` : ""}
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <h2 style="margin:0 0 4px;color:#d9480f;">${escapeHtml(pet.name)}</h2>
+        <span class="govt-badge ${isVerified ? "verified" : "unverified"}">${isVerified ? "🏛️ Govt Verified" : "⏳ Not Govt Verified"}</span>
+      </div>
+      <div style="font-weight:700;color:#666;margin-bottom:10px;">${escapeHtml(pet.category || "Pet")}</div>
+      <p style="margin:0 0 12px;line-height:1.5;">${escapeHtml(pet.description || "Loving companion ready for adoption.")}</p>
+
+      <div class="provenance-box" style="color:#222;background:#fff8f2;">
+        <div style="font-weight:800;color:#d9480f;margin-bottom:6px;">📋 Origin, Rescue &amp; Government Verification</div>
+        <div><strong>📍 Came From (Kaha se aaya):</strong> ${escapeHtml(pet.shelter_name || "Pet Pulse Partner Shelter")}${pet.rescue_origin ? " — " + escapeHtml(pet.rescue_origin) : ""}</div>
+        <div style="margin-top:4px;"><strong>🤝 Brought Through (Kiske through):</strong> ${escapeHtml(pet.rescued_through || "Pet Pulse Rescue Team")}</div>
+        ${pet.intake_channel || pet.intake_date ? `<div style="margin-top:4px;"><strong>📥 Intake:</strong> ${escapeHtml(pet.intake_channel || "Rescue Intake")}${pet.intake_date ? " • " + escapeHtml(pet.intake_date) : ""}</div>` : ""}
+        <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #efcbb5;">
+          <strong>🏛️ Govt Status:</strong>
+          ${isVerified
+            ? `<span style="color:#0f5132;font-weight:700;">✅ Verified by Government</span>`
+            : `<span style="color:#856404;font-weight:700;">⚠️ Not Government Verified</span>`}
+          <div style="font-size:12px;color:#555;margin-top:2px;">
+            <strong>Authority:</strong> ${escapeHtml(pet.govt_authority || (isVerified ? "AWBI / Municipal Veterinary Dept" : "NGO / Foster Care Only"))}
+            ${pet.govt_reg_no ? `<br><strong>Govt Reg / Tag No:</strong> <code>${escapeHtml(pet.govt_reg_no)}</code>` : ""}
+          </div>
+        </div>
+        ${pet.health_microchip ? `<div style="margin-top:6px;"><strong>🩺 Health &amp; ID:</strong> ${escapeHtml(pet.health_microchip)}</div>` : ""}
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" id="pmClose" style="padding:10px 14px;border:none;border-radius:8px;background:#eee;color:#333;font-weight:700;cursor:pointer;">Close</button>
+        <a href="adopt.html?pet=${encodeURIComponent(pet.name || "")}" class="adopt-btn" style="margin:0;">Adopt ${escapeHtml(pet.name)}</a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.remove(); });
+  backdrop.querySelector("#pmClose").addEventListener("click", () => backdrop.remove());
+}
+
+let allPets = [];
+let activeFilter = "all";
+
+function renderPets() {
+  const box = document.getElementById("petList");
+  const q = (document.getElementById("petSearch").value || "").trim().toLowerCase();
+
+  const filtered = allPets.filter(pet => {
+    const catText = `${pet.name} ${pet.category} ${pet.description} ${pet.shelter_name || ""} ${pet.rescue_origin || ""} ${pet.rescued_through || ""} ${pet.govt_authority || ""} ${pet.govt_reg_no || ""}`.toLowerCase();
+    if (q && !catText.includes(q)) return false;
+    if (activeFilter === "fav") return isFav(pet.id);
+    if (activeFilter === "govt") return Boolean(pet.govt_verified);
+    if (activeFilter === "unverified") return !pet.govt_verified;
+    if (activeFilter !== "all") {
+      if (activeFilter === "dog") return catText.includes("dog") || catText.includes("puppy") || catText.includes("retriever") || catText.includes("husky") || catText.includes("beagle");
+      if (activeFilter === "cat") return catText.includes("cat") || catText.includes("kitten") || catText.includes("tabby") || catText.includes("persian");
+      if (activeFilter === "bird") return catText.includes("bird") || catText.includes("parrot") || catText.includes("budgie") || catText.includes("cockatiel");
+      if (activeFilter === "small") return catText.includes("rabbit") || catText.includes("hamster") || catText.includes("turtle") || catText.includes("fish");
+    }
+    return true;
+  });
+
+  box.innerHTML = "";
+  if (filtered.length === 0) {
+    box.innerHTML = `<p style="padding:24px;color:#666;font-weight:600;">No pets match your filter.</p>`;
+    return;
+  }
+
+  filtered.forEach(pet => {
+    const div = document.createElement("div");
+    div.className = "pet-card";
+
+    const imgSrc = pet.img ? (pet.img.startsWith("http") ? pet.img : `${API_BASE}${pet.img}`) : "";
+    const favActive = isFav(pet.id);
+    const isVerified = Boolean(pet.govt_verified);
+
+    div.innerHTML = `
+      <div class="card-img-wrap">
+        ${imgSrc
+          ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(pet.name)}">`
+          : `<div style="height:180px;display:flex;align-items:center;justify-content:center;color:#999">No Image</div>`}
+        <button type="button" class="fav-btn" title="Save to Favorites">${favActive ? "❤️" : "🤍"}</button>
+      </div>
+      <h3>${escapeHtml(pet.name)}</h3>
+      <p>${escapeHtml(pet.category || "")}</p>
+      <div>
+        <span class="govt-badge ${isVerified ? "verified" : "unverified"}">${isVerified ? "🏛️ Govt Verified" : "⏳ Not Govt Verified"}</span>
+      </div>
+      <div class="pet-origin-mini">
+        <div><strong>📍 From:</strong> ${escapeHtml(pet.rescue_origin || pet.shelter_name || "Partner Shelter")}</div>
+        <div><strong>🤝 Through:</strong> ${escapeHtml(pet.rescued_through || "Pet Pulse Rescue")}</div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <button type="button" class="view-pet-btn" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ff7f50;background:#fff;color:#ff7f50;font-weight:700;cursor:pointer;">Details</button>
+        <a class="adopt-btn" style="flex:1;margin-top:0;" href="adopt.html?pet=${encodeURIComponent(pet.name || "")}">Adopt</a>
+      </div>
+    `;
+
+    div.querySelector(".fav-btn").addEventListener("click", (e) => {
+      const added = toggleFav(pet);
+      e.currentTarget.textContent = added ? "❤️" : "🤍";
+      if (activeFilter === "fav") renderPets();
+    });
+    div.querySelector(".view-pet-btn").addEventListener("click", () => openPetModal(pet, imgSrc));
+
+    box.appendChild(div);
+  });
+}
+
+document.getElementById("petSearch").addEventListener("input", renderPets);
+document.querySelectorAll("#petFilters .pill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#petFilters .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderPets();
+  });
+});
+
+fetch(API_BASE + "/api/products")
+  .then(res => {
+    if (!res.ok) throw new Error("Failed to fetch");
+    return res.json();
+  })
+  .then(data => {
+    allPets = data.filter(item => String(item.type || "").toLowerCase() === "pet");
+    renderPets();
+  })
+  .catch(err => {
+    console.error(err);
+    document.getElementById("petList").innerHTML = "<p>Could not load pets. Make sure backend is running.</p>";
+  });
+</script>
+<script src="auth-nav.js" defer></script>
+</body>
+</html>

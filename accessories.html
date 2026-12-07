@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Accessories, Clothes &amp; Tools - Pet Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="accessories-page">
+
+<nav class="navbar horizontal-nav">
+  <div class="logo">🐾 Pet Pulse</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="pets.html">Pets</a></li>
+    <li><a href="adopt.html">Adopt</a></li>
+    <li><a href="petfood.html">Pet Food</a></li>
+    <li><a href="accessories.html" class="active">Accessories</a></li>
+    <li><a href="emergency.html">🚨 Emergency</a></li>
+    <li><a href="profile.html#activity">My Adoptions &amp; Orders</a></li>
+    <li><a href="admin.html">Admin</a></li>
+    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+  </ul>
+  <button id="darkModeToggle" class="dark-toggle">🌙 Dark Mode</button>
+</nav>
+
+<header class="banner">
+  <h1>Pet Clothes, Belts, Grooming Tools &amp; Toys 🎒</h1>
+  <p>Everything your furry friends need for comfort, walks, and daily care!</p>
+</header>
+
+<section class="toolbar">
+  <input id="foodSearch" class="search-input" type="search" placeholder="🔍 Search clothes, belts, tools, beds..." />
+  <div class="filter-pills" id="foodFilters">
+    <button class="pill-btn active" data-filter="all">All</button>
+    <button class="pill-btn" data-filter="clothes">👕 Clothes</button>
+    <button class="pill-btn" data-filter="belts">🦮 Belts &amp; Collars</button>
+    <button class="pill-btn" data-filter="tools">✂️ Grooming Tools</button>
+    <button class="pill-btn" data-filter="toys">🧸 Toys &amp; Beds</button>
+    <button class="pill-btn" data-filter="fav">❤️ Favorites</button>
+  </div>
+  <select id="foodSort" class="search-input" style="max-width:200px;">
+    <option value="default">Sort: Featured</option>
+    <option value="asc">Price: Low to High</option>
+    <option value="desc">Price: High to Low</option>
+  </select>
+</section>
+
+<section class="food-section" style="max-width:1120px;width:94%;margin:0 auto 30px;">
+  <h2 style="text-align:center;margin:16px 0;">Pet Accessories &amp; Care Store</h2>
+  <div class="food-container" id="productsList">
+    <p style="padding:20px;color:#666">Loading accessories...</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Pet Pulse</p>
+</footer>
+
+<script src="script2.js"></script>
+<script src="auth-nav.js"></script>
+</body>
+</html>

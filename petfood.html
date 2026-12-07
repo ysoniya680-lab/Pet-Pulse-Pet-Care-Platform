@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Food - Pet Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar horizontal-nav">
+  <div class="logo">🐾 Pet Pulse</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="pets.html">Pets</a></li>
+    <li><a href="adopt.html">Adopt</a></li>
+    <li><a href="petfood.html" class="active">Pet Food</a></li>
+    <li><a href="accessories.html">Accessories</a></li>
+    <li><a href="emergency.html">🚨 Emergency</a></li>
+    <li><a href="profile.html#activity">My Adoptions &amp; Orders</a></li>
+    <li><a href="admin.html">Admin</a></li>
+    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+  </ul>
+  <button id="darkModeToggle" class="dark-toggle">🌙 Dark Mode</button>
+</nav>
+
+<header class="banner">
+  <h1>Healthy Meals for Your Lovely Pets ❤️</h1>
+  <p>Give your pets the nutrition they deserve!</p>
+</header>
+
+<section class="toolbar">
+  <input id="foodSearch" class="search-input" type="search" placeholder="🔍 Search pet food..." />
+  <div class="filter-pills" id="foodFilters">
+    <button class="pill-btn active" data-filter="all">All</button>
+    <button class="pill-btn" data-filter="dog">🐶 Dog Food</button>
+    <button class="pill-btn" data-filter="cat">🐱 Cat Food</button>
+    <button class="pill-btn" data-filter="bird">🕊️ Bird Food</button>
+    <button class="pill-btn" data-filter="small">🐰 Small &amp; Aquatic</button>
+    <button class="pill-btn" data-filter="fav">❤️ Favorites</button>
+  </div>
+  <select id="foodSort" class="search-input" style="max-width:200px;">
+    <option value="default">Sort: Featured</option>
+    <option value="asc">Price: Low to High</option>
+    <option value="desc">Price: High to Low</option>
+  </select>
+</section>
+
+<section class="food-section" style="max-width:1120px;width:94%;margin:0 auto 30px;">
+  <h2 style="text-align:center;margin:16px 0;">Our Pet Food Collection</h2>
+  <div class="food-container" id="productsList">
+    <p style="padding:20px;color:#666">Loading pet food...</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Pet Pulse</p>
+</footer>
+
+<script src="script2.js"></script>
+<script src="auth-nav.js"></script>
+</body>
+</html>

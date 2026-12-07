@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Pet Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .prof-wrap {
+      max-width: 1120px;
+      width: 94%;
+      margin: 28px auto 40px;
+      flex: 1;
+    }
+    .prof-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .prof-grid { grid-template-columns: 1fr; }
+    }
+    .p-card {
+      background: var(--card-bg, #fff);
+      border: 1px solid #f0e2d8;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      margin-bottom: 18px;
+    }
+    body.dark-mode .p-card {
+      background: #1e1e1e;
+      border-color: #333;
+      color: #f5f5f5;
+    }
+    .p-card h3 {
+      margin: 0 0 14px;
+      color: #d9480f;
+    }
+    body.dark-mode .p-card h3 { color: #ffb78f; }
+    .p-card label {
+      display: block;
+      font-weight: 700;
+      margin: 10px 0 4px;
+      font-size: 14px;
+    }
+    .p-card input, .p-card textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: var(--bg-color, #fff);
+      color: var(--text-color, #222);
+    }
+    body.dark-mode .p-card input, body.dark-mode .p-card textarea {
+      background: #2b2b2b;
+      border-color: #444;
+      color: #fff;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .b-pending { background: #fff3cd; color: #856404; }
+    .b-approved, .b-paid, .b-delivered { background: #d1e7dd; color: #0f5132; }
+    .b-rejected, .b-cancelled { background: #f8d7da; color: #842029; }
+    .b-packed, .b-shipped { background: #ffe8cc; color: #b45309; }
+    .item-row {
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+    }
+    body.dark-mode .item-row { border-color: #333; }
+    .item-row:last-child { border-bottom: none; }
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .fav-mini {
+      border: 1px solid #f0e2d8;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .fav-mini img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .qr-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 14px;
+    }
+    .p-card select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: var(--bg-color, #fff);
+      color: var(--text-color, #222);
+    }
+    body.dark-mode .p-card select {
+      background: #2b2b2b;
+      border-color: #444;
+      color: #fff;
+    }
+    .qr-tag-card {
+      border: 2px solid #ffd5be;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fffdfb;
+      margin-top: 14px;
+      box-shadow: 0 6px 18px rgba(217,72,15,0.08);
+    }
+    body.dark-mode .qr-tag-card {
+      background: #242424;
+      border-color: #444;
+    }
+    .qr-tag-head {
+      background: linear-gradient(135deg, #ff7f50 0%, #e8590c 100%);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 800;
+    }
+    .qr-tag-body {
+      padding: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .qr-box {
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #f0d6c6;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .qr-box img {
+      width: 164px;
+      height: 164px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .prof-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .prof-tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #ffd5be;
+      background: #fff7f0;
+      color: #d9480f;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .prof-tab-btn.active {
+      background: #ff7f50;
+      color: #fff;
+      border-color: #ff7f50;
+    }
+    body.dark-mode .prof-tab-btn {
+      background: #242424;
+      color: #ffb78f;
+      border-color: #444;
+    }
+    body.dark-mode .prof-tab-btn.active {
+      background: #ff7f50;
+      color: #fff;
+    }
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .qr-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .qr-btn-orange { background: #ff7f50; color: #fff !important; }
+    .qr-btn-green { background: #198754; color: #fff !important; }
+    .qr-btn-outline { background: #fff7f0; color: #d9480f !important; border: 1px solid #ffd5be; }
+    .qr-btn-danger { background: #c92a2a; color: #fff !important; }
+    .qr-btn-muted { background: #eee; color: #333 !important; }
+  </style>
+</head>
+<body>
+
+  <button id="darkModeBtn" class="dark-mode-btn">🌙 Dark Mode</button>
+
+  <header>
+    <h1>My Account &amp; Activity 🐾</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pets.html">Pets</a>
+      <a href="adopt.html">Adopt</a>
+      <a href="petfood.html">Pet Food</a>
+      <a href="accessories.html">Accessories</a>
+      <a href="emergency.html">🚨 Emergency</a>
+      <a href="profile.html#activity">My Adoptions &amp; Orders</a>
+      <a href="profile.html#qr">Collar QR</a>
+      <a href="admin.html">Admin</a>
+      <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="prof-wrap">
+    <div id="loginPrompt" class="p-card" style="display:none;text-align:center;">
+      <h3>Sign in to view your Profile, Adoptions &amp; Orders</h3>
+      <a href="login.html?redirect=profile.html" class="adopt-btn">Login / Sign Up</a>
+    </div>
+
+    <div id="profContent" class="prof-grid" style="display:none;">
+      <section class="p-card">
+        <h3>Profile Details</h3>
+        <form id="profileForm">
+          <label for="profName">Full Name</label>
+          <input id="profName" type="text" required />
+          <label for="profEmail">Email</label>
+          <input id="profEmail" type="email" disabled />
+          <label for="profPhone">Phone</label>
+          <input id="profPhone" type="tel" />
+          <label for="profAddress">Address</label>
+          <textarea id="profAddress" rows="3"></textarea>
+          <button type="submit" class="adopt-btn" style="width:100%;border:none;cursor:pointer;margin-top:14px;">Save Profile</button>
+        </form>
+        <div id="profMsg" style="margin-top:10px;font-weight:600;color:#0d7a1f;"></div>
+      </section>
+
+      <div>
+        <div class="prof-tabs" id="profTabs">
+          <button type="button" class="prof-tab-btn active" data-prof-tab="activity" id="tabBtnActivity">📦 My Adoptions &amp; Orders</button>
+          <button type="button" class="prof-tab-btn" data-prof-tab="qr" id="tabBtnQr">🪪 Collar QR ID Generator</button>
+          <button type="button" class="prof-tab-btn" data-prof-tab="favs" id="tabBtnFavs">❤️ Saved Favorites</button>
+        </div>
+
+        <div id="activityPanel">
+          <section class="p-card" id="myAdoptionsSection">
+            <h3>My Adoption Requests</h3>
+            <div id="myAdoptions">Loading...</div>
+          </section>
+
+          <section class="p-card" id="myOrdersSection">
+            <h3>My Orders</h3>
+            <div id="myOrders">Loading...</div>
+          </section>
+        </div>
+
+        <div id="qrPanel" style="display:none;">
+          <section class="p-card">
+            <h3>🪪 Digital QR Pet ID Tag Generator (Collar QR)</h3>
+            <p style="margin:0 0 12px;font-size:13px;color:#666;">
+              Create a printable <strong>Collar QR ID Card</strong> for your pet. Choose <strong>Universal Phone QR</strong> so any phone camera works offline/anywhere (even on college/public Wi-Fi or 4G/5G), or Web ID Card URL.
+            </p>
+
+            <div style="background:#fff8f2;border:1px solid #ffd5be;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+              <label for="qrPrefillPet" style="margin-top:0;">⚡ Auto-Fill from Pet Pulse / Adopted Pet (Optional)</label>
+              <select id="qrPrefillPet">
+                <option value="">-- Enter custom pet or pick a Pet Pulse pet --</option>
+              </select>
+              <label for="qrHostMode" style="margin-top:8px;">📱 QR Scan Mode</label>
+              <select id="qrHostMode"></select>
+              <div id="qrCustomUrlWrap" style="display:none;margin-top:8px;">
+                <label for="qrCustomBaseUrl" style="margin-top:0;">Custom Public Base URL (e.g. https://your-site.com or ngrok URL)</label>
+                <input id="qrCustomBaseUrl" type="url" placeholder="https://example.com" />
+              </div>
+            </div>
+
+          <form id="petTagForm">
+            <input type="hidden" id="tagExistingPhoto" name="existing_photo" value="" />
+            <div class="qr-form-grid">
+              <div>
+                <label for="tagPetName">Pet Name *</label>
+                <input id="tagPetName" name="pet_name" type="text" required placeholder="e.g. Buddy" />
+              </div>
+              <div>
+                <label for="tagBreed">Species / Breed &amp; Age</label>
+                <input id="tagBreed" name="species_breed" type="text" placeholder="e.g. Dog • Golden Retriever • 2 Yrs" />
+              </div>
+              <div>
+                <label for="tagColor">Color &amp; Markings</label>
+                <input id="tagColor" name="color_markings" type="text" placeholder="e.g. Golden coat, red collar" />
+              </div>
+              <div>
+                <label for="tagPhoto">Pet Photo (Optional)</label>
+                <input id="tagPhoto" name="photo" type="file" accept="image/*" />
+              </div>
+              <div>
+                <label for="tagAllergies">⚠️ Allergies / Dietary Alerts</label>
+                <input id="tagAllergies" name="allergies" type="text" placeholder="e.g. Allergic to chicken &amp; dairy" />
+              </div>
+              <div>
+                <label for="tagMedical">🩺 Medical / Vet Contact Notes</label>
+                <input id="tagMedical" name="medical_notes" type="text" placeholder="e.g. Rabies vaccinated • Vet: 98xxxxxxx" />
+              </div>
+              <div>
+                <label for="tagGovtVerified">🏛️ Govt Registered Pet?</label>
+                <select id="tagGovtVerified" name="govt_verified">
+                  <option value="true">✅ Yes — Govt / Municipal Verified</option>
+                  <option value="false">⏳ No — Owner / NGO Tag Only</option>
+                </select>
+              </div>
+              <div>
+                <label for="tagGovtReg">Govt Reg / Municipal Tag No.</label>
+                <input id="tagGovtReg" name="govt_reg_no" type="text" placeholder="e.g. AWBI-MH-2026-4418" />
+              </div>
+              <div>
+                <label for="tagMicrochip">Microchip ID</label>
+                <input id="tagMicrochip" name="microchip_id" type="text" placeholder="e.g. IN-900215004812" />
+              </div>
+              <div>
+                <label for="tagOwnerName">Owner Name *</label>
+                <input id="tagOwnerName" name="owner_name" type="text" required />
+              </div>
+              <div>
+                <label for="tagPhone">1-Tap Call Phone *</label>
+                <input id="tagPhone" name="owner_phone" type="tel" required placeholder="10-digit mobile number" />
+              </div>
+              <div>
+                <label for="tagWhatsapp">WhatsApp Number</label>
+                <input id="tagWhatsapp" name="owner_whatsapp" type="tel" placeholder="Same as phone if blank" />
+              </div>
+              <div>
+                <label for="tagArea">Home Locality / Area</label>
+                <input id="tagArea" name="owner_area" type="text" placeholder="e.g. Bandra West, Mumbai" />
+              </div>
+              <div>
+                <label for="tagReward">Lost Pet Note / Reward (Optional)</label>
+                <input id="tagReward" name="reward_note" type="text" placeholder="e.g. Please keep safe &amp; call immediately" />
+              </div>
+            </div>
+            <button type="submit" id="createTagBtn" class="adopt-btn" style="width:100%;border:none;cursor:pointer;margin-top:14px;">🪪 Generate Printable Collar QR ID Card</button>
+          </form>
+          <div id="tagMsg" style="margin-top:8px;font-weight:700;font-size:13px;"></div>
+
+            <div id="myPetTags" style="margin-top:16px;">Loading your Pet ID cards...</div>
+          </section>
+        </div>
+
+        <div id="favsPanel" style="display:none;">
+          <section class="p-card">
+            <h3>Saved Favorites ❤️</h3>
+            <div id="myFavs"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Pet Pulse | Contact: info@petpulse.com</p>
+  </footer>
+
+  <script src="auth-nav.js"></script>
+  <script>
+    const API_BASE = `http://${window.location.hostname}:4000`;
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    const darkBtn = document.getElementById('darkModeBtn');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      darkBtn.textContent = '☀️ Light Mode';
+    }
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      darkBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    const cartEl = document.getElementById('cartCount');
+    if (cartEl) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cartEl.textContent = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    }
+
+    function renderFavs() {
+      const box = document.getElementById('myFavs');
+      let favs = [];
+      try { favs = JSON.parse(localStorage.getItem('petpulse_favs') || '[]'); } catch {}
+      if (!favs.length) {
+        box.innerHTML = '<p style="color:#666">No favorites saved yet. Tap ❤️ on Pets or Pet Food!</p>';
+        return;
+      }
+      box.innerHTML = `<div class="fav-grid">${favs.map(f => {
+        const imgSrc = f.img ? (f.img.startsWith('http') ? f.img : API_BASE + f.img) : '';
+        const target = String(f.type || '').toLowerCase() === 'pet' ? `adopt.html?pet=${encodeURIComponent(f.name)}` : 'petfood.html';
+        return `<div class="fav-mini">
+          ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="">` : ''}
+          <div style="font-weight:700;margin:6px 0 4px;">${escapeHtml(f.name)}</div>
+          <a href="${target}" class="adopt-btn" style="padding:6px 10px;font-size:13px;">View</a>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    async function initProfile() {
+      const token = localStorage.getItem('petpulse_user_token') || '';
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const meRes = await fetch(API_BASE + '/api/auth/me', { credentials: 'include', headers });
+      if (!meRes.ok) {
+        document.getElementById('loginPrompt').style.display = 'block';
+        return;
+      }
+      const meData = await meRes.json();
+      const u = meData.user;
+      document.getElementById('profContent').style.display = 'grid';
+      document.getElementById('profName').value = u.name || '';
+      document.getElementById('profEmail').value = u.email || '';
+      document.getElementById('profPhone').value = u.phone || '';
+      document.getElementById('profAddress').value = u.address || '';
+
+      renderFavs();
+
+      const [adoptRes, orderRes, tagsRes, prodRes, netRes] = await Promise.all([
+        fetch(API_BASE + '/api/my/adoptions', { credentials: 'include', headers }),
+        fetch(API_BASE + '/api/my/orders', { credentials: 'include', headers }),
+        fetch(API_BASE + '/api/my/pet-tags', { credentials: 'include', headers }),
+        fetch(API_BASE + '/api/products'),
+        fetch(API_BASE + '/api/network-info')
+      ]);
+
+      // Prefill owner fields on QR tag generator
+      document.getElementById('tagOwnerName').value = u.name || '';
+      document.getElementById('tagPhone').value = u.phone || '';
+      document.getElementById('tagWhatsapp').value = u.phone || '';
+      document.getElementById('tagArea').value = u.address || '';
+
+      const adoptions = await adoptRes.json().catch(() => []);
+      const products = await prodRes.json().catch(() => []);
+      const netInfo = await netRes.json().catch(() => ({ lanIp: '' }));
+      const petProducts = (Array.isArray(products) ? products : []).filter(p => String(p.type || '').toLowerCase() === 'pet');
+
+      const hostSelect = document.getElementById('qrHostMode');
+      const customUrlWrap = document.getElementById('qrCustomUrlWrap');
+      const customUrlInput = document.getElementById('qrCustomBaseUrl');
+      const localOrigin = window.location.origin;
+      const lanOrigin = netInfo && netInfo.lanIp ? `${window.location.protocol}//${netInfo.lanIp}:${window.location.port || '3000'}` : '';
+      hostSelect.innerHTML = `<option value="vcard">📱 Universal Phone QR (Works Anywhere — Offline / 4G / Campus Wi-Fi)</option>`;
+      hostSelect.innerHTML += `<option value="web:${escapeHtml(localOrigin)}">💻 Web ID Card URL (${escapeHtml(localOrigin)})</option>`;
+      if (lanOrigin && !localOrigin.includes(netInfo.lanIp)) {
+        hostSelect.innerHTML += `<option value="web:${escapeHtml(lanOrigin)}">📶 Home Wi-Fi Web ID URL (${escapeHtml(lanOrigin)})</option>`;
+      }
+      hostSelect.innerHTML += `<option value="custom">🌐 Custom Live / Ngrok URL</option>`;
+
+      function switchProfileTab(tabName) {
+        document.getElementById('activityPanel').style.display = tabName === 'activity' ? 'block' : 'none';
+        document.getElementById('qrPanel').style.display = tabName === 'qr' ? 'block' : 'none';
+        document.getElementById('favsPanel').style.display = tabName === 'favs' ? 'block' : 'none';
+        document.querySelectorAll('#profTabs .prof-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.profTab === tabName);
+        });
+      }
+
+      document.querySelectorAll('#profTabs .prof-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tName = btn.dataset.profTab;
+          history.replaceState(null, '', `#${tName}`);
+          switchProfileTab(tName);
+        });
+      });
+
+      function syncTabFromHash() {
+        const h = (window.location.hash || '').toLowerCase();
+        if (h === '#qr') switchProfileTab('qr');
+        else if (h === '#favs') switchProfileTab('favs');
+        else switchProfileTab('activity');
+      }
+      window.addEventListener('hashchange', syncTabFromHash);
+      syncTabFromHash();
+
+      const prefillSelect = document.getElementById('qrPrefillPet');
+      const adoptedPets = (Array.isArray(adoptions) ? adoptions : []).filter(a => a.pet_name);
+      adoptedPets.forEach((a, idx) => {
+        const opt = document.createElement('option');
+        opt.value = `adopt:${idx}`;
+        opt.textContent = `Adopted Inquiry: ${a.pet_name} (${a.status || 'pending'})`;
+        prefillSelect.appendChild(opt);
+      });
+      petProducts.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = `prod:${p.id}`;
+        opt.textContent = `Pet Pulse Pet: ${p.name} (${p.category || ''})`;
+        prefillSelect.appendChild(opt);
+      });
+
+      prefillSelect.addEventListener('change', () => {
+        const v = prefillSelect.value;
+        if (!v) {
+          document.getElementById('tagExistingPhoto').value = '';
+          return;
+        }
+        if (v.startsWith('adopt:')) {
+          const a = adoptedPets[Number(v.split(':')[1])];
+          if (!a) return;
+          const src = a.pet_source || {};
+          const matchedProd = petProducts.find(p => p.name.toLowerCase() === String(a.pet_name || '').toLowerCase());
+          document.getElementById('tagPetName').value = a.pet_name || '';
+          document.getElementById('tagBreed').value = matchedProd ? (matchedProd.category || '') : '';
+          document.getElementById('tagGovtVerified').value = src.govt_verified ? 'true' : 'false';
+          document.getElementById('tagGovtReg').value = src.govt_reg_no || '';
+          document.getElementById('tagMicrochip').value = src.health_microchip || (matchedProd ? matchedProd.health_microchip || '' : '');
+          document.getElementById('tagExistingPhoto').value = matchedProd && matchedProd.img ? matchedProd.img : '';
+        } else if (v.startsWith('prod:')) {
+          const pid = v.slice(5);
+          const p = petProducts.find(x => String(x.id) === pid);
+          if (!p) return;
+          document.getElementById('tagPetName').value = p.name || '';
+          document.getElementById('tagBreed').value = p.category || '';
+          document.getElementById('tagGovtVerified').value = p.govt_verified ? 'true' : 'false';
+          document.getElementById('tagGovtReg').value = p.govt_reg_no || '';
+          document.getElementById('tagMicrochip').value = p.health_microchip || '';
+          document.getElementById('tagExistingPhoto').value = p.img || '';
+        }
+      });
+
+      let currentTags = await tagsRes.json().catch(() => []);
+
+      function buildVCardPayload(t) {
+        const cleanNum = '+91' + String(t.owner_phone || '').replace(/[^\d]/g, '').slice(-10);
+        const waNum = String(t.owner_whatsapp || ('91' + t.owner_phone)).replace(/[^\d]/g, '');
+        const waLink = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi ${t.owner_name}, I scanned ${t.pet_name}'s Pet Pulse QR (${t.tag_code})!`)}`;
+        const noteParts = [
+          `Pet Pulse ID: ${t.tag_code}`,
+          `Pet: ${t.pet_name}${t.species_breed ? ' (' + t.species_breed + ')' : ''}`,
+          `Allergies: ${t.allergies || 'None'}`,
+          t.medical_notes ? `Medical: ${t.medical_notes}` : '',
+          `Govt Verified: ${t.govt_verified ? 'YES' : 'NO'}${t.govt_reg_no ? ' (' + t.govt_reg_no + ')' : ''}`,
+          t.microchip_id ? `Microchip: ${t.microchip_id}` : '',
+          t.is_lost ? `LOST ALERT: ${t.reward_note || 'Please call immediately!'}` : ''
+        ].filter(Boolean).join(' | ').replace(/[\r\n]+/g, ' ');
+        return [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          `FN:${t.pet_name} (Owner: ${t.owner_name})`,
+          `N:${t.owner_name};${t.pet_name};;;`,
+          `ORG:Pet Pulse Collar ID ${t.tag_code}`,
+          `TITLE:Allergies: ${t.allergies || 'None'}`,
+          `TEL;TYPE=CELL:${cleanNum}`,
+          `URL:${waLink}`,
+          t.owner_area ? `ADR;TYPE=HOME:;;${t.owner_area.replace(/[\r\n;]+/g, ', ')};;;;` : '',
+          `NOTE:${noteParts}`,
+          'END:VCARD'
+        ].filter(Boolean).join('\n');
+      }
+
+      function buildScanPayload(t) {
+        const mode = hostSelect.value || 'vcard';
+        if (mode === 'vcard') {
+          return {
+            mode: 'vcard',
+            qrText: buildVCardPayload(t),
+            label: 'Universal Phone Contact & Pet Alert QR (Works offline / 4G / any Wi-Fi)'
+          };
+        }
+        let base = localOrigin;
+        if (mode.startsWith('web:')) base = mode.slice(4);
+        else if (mode === 'custom') base = (customUrlInput.value || localOrigin).replace(/\/+$/, '');
+        const url = `${base}/pet-id.html?tag=${encodeURIComponent(t.tag_code)}`;
+        return { mode: 'web', qrText: url, label: url };
+      }
+
+      function openPrintCardWindow(t) {
+        const payload = buildScanPayload(t);
+        const qrImgUrl = `${API_BASE}/api/pet-tags/qr?text=${encodeURIComponent(payload.qrText)}`;
+        const photoUrl = t.photo ? (t.photo.startsWith('http') ? t.photo : API_BASE + t.photo) : '';
+        const win = window.open('', '_blank', 'width=760,height=720');
+        if (!win) {
+          alert('Popup blocked — please allow popups to print the Collar QR Card.');
+          return;
+        }
+        win.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(t.pet_name)} Collar QR ID Card</title>
+          <style>
+            body{font-family:Segoe UI,Arial,sans-serif;background:#fffaf5;color:#222;padding:24px;}
+            .sheet{max-width:680px;margin:0 auto;}
+            .wallet-card{border:2px solid #e8590c;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:24px;}
+            .wc-head{background:#ff7f50;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;}
+            .wc-body{padding:16px 18px;display:flex;gap:18px;align-items:center;}
+            .wc-photo{width:84px;height:84px;border-radius:12px;object-fit:cover;border:2px solid #ffd5be;}
+            .wc-qr{width:140px;height:140px;border:1px solid #ffd5be;border-radius:8px;padding:4px;}
+            .collar-cutout{width:280px;border:2px dashed #d9480f;border-radius:16px;padding:14px;background:#fff;text-align:center;}
+            .hole{width:14px;height:14px;border:2px solid #999;border-radius:50%;margin:0 auto 8px;}
+            @media print{body{background:#fff;padding:0;} .no-print{display:none;}}
+          </style></head><body>
+          <div class="sheet">
+            <div class="no-print" style="margin-bottom:14px;display:flex;gap:10px;">
+              <button onclick="window.print()" style="padding:10px 18px;background:#ff7f50;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Print Now / Save PDF</button>
+              <button onclick="window.close()" style="padding:10px 16px;background:#eee;color:#333;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Close</button>
+            </div>
+            <div class="wallet-card">
+              <div class="wc-head"><span>🐾 PET PULSE — DIGITAL PET ID</span><span>${escapeHtml(t.tag_code)}</span></div>
+              <div class="wc-body">
+                ${photoUrl ? `<img class="wc-photo" src="${escapeHtml(photoUrl)}" alt="">` : ''}
+                <div style="flex:1;font-size:13px;line-height:1.55;">
+                  <div style="font-size:20px;font-weight:800;color:#d9480f;">${escapeHtml(t.pet_name)}</div>
+                  <div>${escapeHtml(t.species_breed || 'Pet Companion')}${t.color_markings ? ' • ' + escapeHtml(t.color_markings) : ''}</div>
+                  <div><strong>⚠️ Allergies:</strong> ${escapeHtml(t.allergies || 'None reported')}</div>
+                  <div><strong>🏛️ Govt / Microchip:</strong> ${escapeHtml(t.govt_reg_no || 'Owner Tag')}${t.microchip_id ? ' • ' + escapeHtml(t.microchip_id) : ''}</div>
+                  <div><strong>📞 Owner:</strong> ${escapeHtml(t.owner_name)} (+91 ${escapeHtml(t.owner_phone)})</div>
+                </div>
+                <div style="text-align:center;">
+                  <img class="wc-qr" src="${escapeHtml(qrImgUrl)}" alt="QR Code">
+                  <div style="font-size:11px;font-weight:700;color:#d9480f;margin-top:4px;">SCAN IF FOUND</div>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:13px;font-weight:700;color:#666;">✂️ Cutout Mini Collar Tag (punch circle at top &amp; attach to collar):</p>
+            <div class="collar-cutout">
+              <div class="hole"></div>
+              <div style="font-weight:800;color:#d9480f;font-size:14px;">IF FOUND SCAN ME</div>
+              <img style="width:150px;height:150px;margin:6px auto;display:block;" src="${escapeHtml(qrImgUrl)}" alt="Collar QR">
+              <div style="font-weight:800;font-size:15px;">${escapeHtml(t.pet_name)}</div>
+              <div style="font-size:12px;color:#555;">${escapeHtml(t.tag_code)} • +91 ${escapeHtml(t.owner_phone)}</div>
+              <div style="font-size:11px;color:#856404;margin-top:3px;">Allergy: ${escapeHtml(t.allergies || 'None')}</div>
+            </div>
+          </div>
+          </body></html>`);
+        win.document.close();
+      }
+
+      function renderPetTags(tags) {
+        const host = document.getElementById('myPetTags');
+        if (!Array.isArray(tags) || !tags.length) {
+          host.innerHTML = '<p style="color:#666;">No Collar QR ID Tags generated yet. Fill the form above to generate your first printable tag!</p>';
+          return;
+        }
+        host.innerHTML = '';
+        tags.forEach(t => {
+          const payload = buildScanPayload(t);
+          const qrSrc = `${API_BASE}/api/pet-tags/qr?text=${encodeURIComponent(payload.qrText)}`;
+          const qrDownload = `${API_BASE}/api/pet-tags/qr?text=${encodeURIComponent(payload.qrText)}&download=1`;
+          const photoSrc = t.photo ? (t.photo.startsWith('http') ? t.photo : API_BASE + t.photo) : '';
+          const alertsHtml = Array.isArray(t.finder_alerts) && t.finder_alerts.length
+            ? `<div style="margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff3cd;border:1px solid #ffda6a;font-size:12px;color:#664d03;">
+                <strong>📍 Recent Finder Alerts (${t.finder_alerts.length}):</strong>
+                ${t.finder_alerts.slice(0, 3).map(al => `<div style="margin-top:4px;">• ${escapeHtml(al.finder_name || 'Finder')}${al.finder_phone ? ' (' + escapeHtml(al.finder_phone) + ')' : ''}: ${escapeHtml(al.location_note || 'GPS shared')} ${al.map_link ? `<a target="_blank" href="${escapeHtml(al.map_link)}" style="color:#d9480f;font-weight:700;">Open Map</a>` : ''}</div>`).join('')}
+              </div>`
+            : '';
+
+          const card = document.createElement('div');
+          card.className = 'qr-tag-card';
+          card.innerHTML = `
+            <div class="qr-tag-head" style="${t.is_lost ? 'background:#c92a2a;' : ''}">
+              <span>${t.is_lost ? '🚨 LOST ALERT ACTIVE — ' : '🪪 '}${escapeHtml(t.pet_name)}</span>
+              <span>${escapeHtml(t.tag_code)}</span>
+            </div>
+            <div class="qr-tag-body">
+              <div class="qr-box">
+                <img src="${escapeHtml(qrSrc)}" alt="QR for ${escapeHtml(t.tag_code)}" />
+                <div style="font-size:11px;font-weight:700;color:#d9480f;margin-top:4px;">SCAN IF FOUND</div>
+              </div>
+              <div style="flex:1;min-width:220px;font-size:13px;line-height:1.5;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  ${photoSrc ? `<img src="${escapeHtml(photoSrc)}" style="width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid #ffd5be;" alt="">` : ''}
+                  <div>
+                    <strong>${escapeHtml(t.species_breed || 'Pet Companion')}</strong>
+                    ${t.color_markings ? `<div style="font-size:12px;color:#666;">${escapeHtml(t.color_markings)}</div>` : ''}
+                  </div>
+                </div>
+                <div><strong>⚠️ Allergies:</strong> ${escapeHtml(t.allergies || 'None reported')}</div>
+                ${t.medical_notes ? `<div><strong>🩺 Medical:</strong> ${escapeHtml(t.medical_notes)}</div>` : ''}
+                <div>
+                  <span class="badge ${t.govt_verified ? 'b-approved' : 'b-pending'}">${t.govt_verified ? '🏛️ Govt Verified' : '⏳ Owner Tag'}</span>
+                  ${t.govt_reg_no ? ` <code>${escapeHtml(t.govt_reg_no)}</code>` : ''}
+                  ${t.microchip_id ? ` • Chip: <code>${escapeHtml(t.microchip_id)}</code>` : ''}
+                </div>
+                <div style="margin-top:4px;"><strong>📞 Owner:</strong> ${escapeHtml(t.owner_name)} (+91 ${escapeHtml(t.owner_phone)}) • <strong>Scans:</strong> ${Number(t.scan_count || 0)}</div>
+                <div style="font-size:11px;color:#555;word-break:break-all;margin-top:2px;"><strong>QR Encoded:</strong> ${escapeHtml(payload.label)}</div>
+                <div class="qr-actions">
+                  <button type="button" class="qr-btn qr-btn-orange act-print">🖨️ Print Collar QR</button>
+                  <a class="qr-btn qr-btn-outline" href="${escapeHtml(qrDownload)}" download="${escapeHtml(t.tag_code)}.png">⬇️ Download PNG</a>
+                  <a class="qr-btn qr-btn-green" target="_blank" href="pet-id.html?tag=${encodeURIComponent(t.tag_code)}">📱 Preview Scan Page</a>
+                  <button type="button" class="qr-btn ${t.is_lost ? 'qr-btn-green' : 'qr-btn-danger'} act-lost">${t.is_lost ? '✅ Mark Safe / Found' : '🚨 Mark as LOST'}</button>
+                  <button type="button" class="qr-btn qr-btn-muted act-del">🗑️ Delete</button>
+                </div>
+                ${alertsHtml}
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.act-print').addEventListener('click', () => openPrintCardWindow(t));
+          card.querySelector('.act-lost').addEventListener('click', async () => {
+            const r = await fetch(`${API_BASE}/api/pet-tags/${t._id}`, {
+              method: 'PATCH',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json', ...headers },
+              body: JSON.stringify({ is_lost: !t.is_lost })
+            });
+            const d = await r.json();
+            if (r.ok && d.ok) {
+              currentTags = currentTags.map(x => x._id === t._id ? d.tag : x);
+              renderPetTags(currentTags);
+            }
+          });
+          card.querySelector('.act-del').addEventListener('click', async () => {
+            if (!confirm(`Delete Collar QR ID for ${t.pet_name}?`)) return;
+            const r = await fetch(`${API_BASE}/api/pet-tags/${t._id}`, {
+              method: 'DELETE',
+              credentials: 'include',
+              headers
+            });
+            if (r.ok) {
+              currentTags = currentTags.filter(x => x._id !== t._id);
+              renderPetTags(currentTags);
+              if (tabQrBtn) tabQrBtn.textContent = `🪪 Collar QR ID Generator (${currentTags.length})`;
+            }
+          });
+
+          host.appendChild(card);
+        });
+      }
+
+      renderPetTags(currentTags);
+      hostSelect.addEventListener('change', () => {
+        customUrlWrap.style.display = hostSelect.value === 'custom' ? 'block' : 'none';
+        renderPetTags(currentTags);
+      });
+      customUrlInput.addEventListener('input', () => renderPetTags(currentTags));
+
+      const tabActivityBtn = document.getElementById('tabBtnActivity');
+      const tabQrBtn = document.getElementById('tabBtnQr');
+      if (tabQrBtn) tabQrBtn.textContent = `🪪 Collar QR ID Generator (${currentTags.length})`;
+
+      document.getElementById('petTagForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('tagMsg');
+        const btn = document.getElementById('createTagBtn');
+        msg.textContent = '';
+        btn.disabled = true;
+        btn.textContent = 'Generating QR ID...';
+        try {
+          const fd = new FormData(e.target);
+          const r = await fetch(API_BASE + '/api/pet-tags', {
+            method: 'POST',
+            credentials: 'include',
+            headers,
+            body: fd
+          });
+          const d = await r.json();
+          if (r.ok && d.ok) {
+            currentTags.unshift(d.tag);
+            renderPetTags(currentTags);
+            if (tabQrBtn) tabQrBtn.textContent = `🪪 Collar QR ID Generator (${currentTags.length})`;
+            msg.style.color = '#0f5132';
+            msg.textContent = `✅ Collar QR ID generated for ${d.tag.pet_name} (${d.tag.tag_code})!`;
+            e.target.reset();
+            document.getElementById('tagExistingPhoto').value = '';
+            document.getElementById('tagOwnerName').value = u.name || '';
+            document.getElementById('tagPhone').value = u.phone || '';
+            document.getElementById('tagWhatsapp').value = u.phone || '';
+            document.getElementById('tagArea').value = u.address || '';
+          } else {
+            msg.style.color = '#c92a2a';
+            msg.textContent = '❌ ' + (d.error || 'Could not generate tag');
+          }
+        } catch {
+          msg.style.color = '#c92a2a';
+          msg.textContent = '❌ Backend unreachable.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🪪 Generate Printable Collar QR ID Card';
+        }
+      });
+
+      const aBox = document.getElementById('myAdoptions');
+      if (!Array.isArray(adoptions) || !adoptions.length) {
+        aBox.innerHTML = '<p style="color:#666">No adoption inquiries yet. <a href="pets.html">Browse Pets</a></p>';
+      } else {
+        aBox.innerHTML = adoptions.map(a => {
+          const st = (a.status || 'pending').toLowerCase();
+          const src = a.pet_source || {};
+          const hasSrc = Boolean(src.rescue_origin || src.shelter_name || src.rescued_through);
+          const vBadge = src.govt_verified
+            ? `<span class="badge b-approved">🏛️ Govt Verified${src.govt_reg_no ? ' • ' + escapeHtml(src.govt_reg_no) : ''}</span>`
+            : `<span class="badge b-pending">⏳ Not Govt Verified</span>`;
+          return `<div class="item-row">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>${escapeHtml(a.pet_name || 'Pet Adoption Inquiry')}</strong>
+              <span class="badge b-${escapeHtml(st)}">${escapeHtml(st)}</span>
+            </div>
+            <div style="font-size:13px;color:#666;margin-top:4px;">${new Date(a.created_at).toLocaleString()} • Phone: ${escapeHtml(a.phone)}</div>
+            ${hasSrc ? `<div style="font-size:12px;margin-top:6px;padding:8px 10px;border-radius:8px;background:#fff8f2;border:1px solid #f0e2d8;color:#333;">
+              ${vBadge}
+              <div style="margin-top:4px;"><strong>📍 From:</strong> ${escapeHtml(src.shelter_name || 'Shelter')}${src.rescue_origin ? ' — ' + escapeHtml(src.rescue_origin) : ''}</div>
+              <div><strong>🤝 Through:</strong> ${escapeHtml(src.rescued_through || 'Pet Pulse Rescue')}</div>
+              ${src.govt_authority ? `<div><strong>🏛️ Authority:</strong> ${escapeHtml(src.govt_authority)}</div>` : ''}
+            </div>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      const orders = await orderRes.json().catch(() => []);
+      if (tabActivityBtn) {
+        const aCount = Array.isArray(adoptions) ? adoptions.length : 0;
+        const oCount = Array.isArray(orders) ? orders.length : 0;
+        tabActivityBtn.textContent = `📦 My Adoptions & Orders (${aCount + oCount})`;
+      }
+      const oBox = document.getElementById('myOrders');
+      if (!Array.isArray(orders) || !orders.length) {
+        oBox.innerHTML = '<p style="color:#666">No orders placed yet. <a href="petfood.html">Shop Pet Food</a></p>';
+      } else {
+        oBox.innerHTML = orders.map(o => {
+          const st = (o.status || 'pending').toLowerCase();
+          const items = (o.cart || []).map(i => `${escapeHtml(i.name)} × ${i.qty || 1}`).join(', ');
+          return `<div class="item-row">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${escapeHtml(o.order_no)} — ₹${Number(o.total || 0).toLocaleString('en-IN')}</strong>
+              <span class="badge b-${escapeHtml(st)}">${escapeHtml(st)}</span>
+            </div>
+            <div style="font-size:13px;color:#666;margin-top:4px;">${items} • ${escapeHtml(o.payment_method || 'COD')} (${o.paid ? 'Paid' : 'Unpaid'})</div>
+          </div>`;
+        }).join('');
+      }
+
+      document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const r = await fetch(API_BASE + '/api/auth/me', {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json', ...headers },
+          body: JSON.stringify({
+            name: document.getElementById('profName').value.trim(),
+            phone: document.getElementById('profPhone').value.trim(),
+            address: document.getElementById('profAddress').value.trim()
+          })
+        });
+        const d = await r.json();
+        if (r.ok && d.ok) {
+          if (d.token) localStorage.setItem('petpulse_user_token', d.token);
+          localStorage.setItem('petpulse_user', JSON.stringify(d.user));
+          localStorage.setItem('profile', JSON.stringify(d.user));
+          document.getElementById('profMsg').textContent = '✅ Profile updated!';
+        }
+      });
+    }
+
+    initProfile();
+  </script>
+</body>
+</html>
